@@ -18,7 +18,7 @@ flat_stake: 1
 
 # Rules in force before a date, so bets already placed keep the rules they were made under.
 earlier:
-  - until: "2026-11-27"   # first 96 bets: raw model edge, stake tiers 1/2/3 units at 3/5/8 points
+  - until: "2026-11-30"   # first 96 bets: raw model edge, stake tiers 1/2/3 units at 3/5/8 points
     market_weight: 0
     stake_tiers: [[0.03, 1], [0.05, 2], [0.08, 3]]
 
