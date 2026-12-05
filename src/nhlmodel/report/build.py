@@ -303,6 +303,7 @@ def paper(cfg) -> dict | None:
     first = str(bets["start_utc"].min())[:10]
     return {"summary": summary(bets, parlays, rules),
             "rules": {k: rules.get(k) for k in ("bankroll", "goal", "sizing", "market_weight", "min_edge", "stake_tiers", "flat_stake", "parlay")},
+            "changes": sorted(str(r["until"]) for r in rules.get("earlier") or []),   # dates new rules started
             "since": first, "books": sorted(set(bets["book"].dropna())), "bets": rows, "parlays": prows}
 
 

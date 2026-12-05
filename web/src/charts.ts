@@ -10,3 +10,4 @@ export { LineChart } from "./bklit/charts/line-chart";
 export { ChartTooltip } from "./bklit/charts/tooltip";
 export { XAxis } from "./bklit/charts/x-axis";
 export { YAxis } from "./bklit/charts/y-axis";
+export { useChartStable } from "./bklit/charts/chart-context";

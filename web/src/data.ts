@@ -34,6 +34,8 @@ export interface Paper {
   rules: {
     bankroll: number; goal?: number; sizing?: { unit_pct: number; step: number; min_unit: number; max_bet_pct?: number }; market_weight?: number; min_edge: number; stake_tiers: [number, number][]; flat_stake: number; parlay: { min_edge: number; max_legs: number; stake: number } };
   since: string; books: string[]; bets: Bet[]; parlays: Parlay[];
+  /** Dates (YYYY-MM-DD) when new betting rules started. */
+  changes?: string[];
 }
 /** [date, season, away, home, p_home, home_win, score] */
 export type GameRow = [string, number, string, string, number, number, string];

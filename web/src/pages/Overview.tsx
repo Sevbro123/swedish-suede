@@ -106,6 +106,8 @@ const span8 = "col-span-12 xl:col-span-8", span4 = "col-span-12 md:col-span-6 xl
 
 /** Newest first. Plain words: this is the reader-facing changelog. */
 const NEWS: [string, string][] = [
+  ["Dec 4", "The Paper bets bankroll chart now marks the day the betting rules changed, so results before and after are easy to tell apart."],
+  ["Nov 30", "New paper betting rules: the model's chance is moved halfway toward the market's before looking for an edge, and every bet is a flat 1 unit. The market had called games better than the model."],
   ["Oct 25", "Paper bets now aim to grow the bankroll from 100 to 10,000 units: bet sizes rise slowly as the bankroll grows (one unit is 1% of it) and shrink after losses. A goal tracker shows progress."],
   ["Oct 24", "App-style redesign: full-width screens, a game-menu sidebar with keyboard controls, more depth, and team colors that recolor everything including win bars and charts."],
   ["Oct 24", "New look: the whole site was rebuilt with a cleaner design, smoother transitions, new charts and a tab bar on phones."],
