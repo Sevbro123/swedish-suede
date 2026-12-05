@@ -1,5 +1,5 @@
 import { curveStepAfter } from "@visx/curve";
-import { ChartTooltip, Grid, Line, LineChart, XAxis, YAxis } from "../charts";
+import { ChartTooltip, Grid, Line, LineChart, useChartStable, XAxis, YAxis } from "../charts";
 import { motion, useReducedMotion } from "motion/react";
 import { useMemo } from "react";
 import { day, ml, pct, signed, type Paper, type Payload } from "../data";
@@ -96,6 +96,24 @@ function Goal({ P }: { P: Paper }) {
   );
 }
 
+/** Dashed line where new betting rules started, so before and after read as two runs. */
+function RuleChange({ date }: { date: string }) {
+  const { xScale, innerHeight, innerWidth } = useChartStable();
+  const reduce = useReducedMotion();
+  const x = xScale(new Date(`${date}T00:00:00`));
+  if (!(x >= 0 && x <= innerWidth)) return null;
+  const right = x > innerWidth - 90;  // keep the label inside the plot near the right edge
+  return (
+    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduce ? 0 : 0.3, delay: reduce ? 0 : 0.6 }} pointerEvents="none">
+      <line x1={x} x2={x} y1={0} y2={innerHeight} stroke="var(--accent)" strokeOpacity={0.7} strokeWidth={1} strokeDasharray="3,4" />
+      <circle cx={x} cy={0} r={3} fill="var(--accent)" />
+      <text x={right ? x - 8 : x + 8} y={4} textAnchor={right ? "end" : "start"} fontSize={11} fontWeight={600} fill="var(--accent)">
+        New rules {day(`${date}T12:00:00`)}
+      </text>
+    </motion.g>
+  );
+}
+
 /** Bankroll at the end of each day with a settled bet or parlay, for our staking and for flat stakes. */
 function Bankroll({ P }: { P: Paper }) {
   const rows = useMemo(() => {
@@ -114,6 +132,7 @@ function Bankroll({ P }: { P: Paper }) {
       right={<Legend items={[["var(--home)", "Our staking"], ["var(--neutral)", `Flat ${P.rules.flat_stake}u`]]} />}>
       <LineChart data={rows} aspectRatio="5 / 2" margin={{ top: 16, right: 12, bottom: 28, left: 44 }}>
         <Grid horizontal numTicksRows={4} highlightRowValues={[0]} />
+        {(P.changes ?? []).map((d) => <RuleChange key={d} date={d} />)}
         <Line dataKey="ours" stroke="var(--home)" curve={curveStepAfter} fadeEdges={false} />
         <Line dataKey="flat" stroke="var(--neutral)" strokeWidth={2} curve={curveStepAfter} fadeEdges={false} />
         <YAxis numTicks={4} formatValue={(v) => `${(v + P.summary.bankroll_start).toFixed(1)}u`} />
