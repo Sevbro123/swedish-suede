@@ -62,13 +62,17 @@ def goalie_games(c: CachedClient, season: int, game_type: int = 2, snapshot: str
         return c.get_json("", key)["data"]
     # The API caps pages at 100 rows (limit=-1 stopped working Nov 2026), so page through and
     # store the joined rows under the usual key. Sort on gameId+playerId so pages never overlap.
-    sort = "%5B%7B%22property%22:%22gameId%22%7D,%7B%22property%22:%22playerId%22%7D%5D"
+    # Since Dec 2026 it also only accepts the nhl.com request shape (else 400 "Unsupported request"):
+    # sort with explicit directions, params in order sort/start/limit/cayenneExp, and the season
+    # filter written as gameTypeId=N and seasonId<=S and seasonId>=S.
+    sort = ("%5B%7B%22property%22:%22gameId%22,%22direction%22:%22ASC%22%7D,"
+            "%7B%22property%22:%22playerId%22,%22direction%22:%22ASC%22%7D%5D")
     rows: list[dict[str, Any]] = []
     total = None
     while total is None or len(rows) < total:
         url = (
-            f"{STATS}/goalie/summary?isAggregate=false&isGame=true&start={len(rows)}&limit={PAGE}&sort={sort}"
-            f"&cayenneExp=seasonId={season}%20and%20gameTypeId={game_type}"
+            f"{STATS}/goalie/summary?isAggregate=false&isGame=true&sort={sort}&start={len(rows)}&limit={PAGE}"
+            f"&cayenneExp=gameTypeId={game_type}%20and%20seasonId%3C={season}%20and%20seasonId%3E={season}"
         )
         page = c.get_json(url, f"{key}_p{len(rows)}")
         total = page["total"]
